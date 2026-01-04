@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>广告女生 · AI学习清单 + 四年规划</title>
+  <style>
+    :root{
+      --bg:#0b1020;
+      --card:#111a33;
+      --card2:#0f1730;
+      --text:#eaf0ff;
+      --muted:#b7c2e3;
+      --line:rgba(255,255,255,.10);
+      --accent:#7aa2ff;
+      --accent2:#7dffcf;
+      --warn:#ffd56a;
+      --ok:#8bff9a;
+      --shadow: 0 16px 50px rgba(0,0,0,.45);
+      --radius:16px;
+      --radius2:22px;
+      --max: 1080px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, "Noto Sans CJK SC", sans-serif;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--sans);
+      color:var(--text);
+      background:
+        radial-gradient(1200px 800px at 20% 10%, rgba(122,162,255,.30), transparent 60%),
+        radial-gradient(900px 700px at 85% 30%, rgba(125,255,207,.18), transparent 55%),
+        radial-gradient(800px 700px at 45% 95%, rgba(255,213,106,.16), transparent 60%),
+        var(--bg);
+      line-height:1.6;
+    }
+    a{color:inherit}
+    .wrap{max-width:var(--max); margin:0 auto; padding:28px 18px 80px}
+    header{
+      position:sticky; top:0; z-index:5;
+      background: linear-gradient(to bottom, rgba(11,16,32,.92), rgba(11,16,32,.70), transparent);
+      backdrop-filter: blur(10px);
+      padding:18px 0 10px;
+      border-bottom:1px solid rgba(255,255,255,.05);
+    }
+    .topbar{
+      max-width:var(--max); margin:0 auto; padding:0 18px;
+      display:flex; gap:12px; align-items:center; justify-content:space-between;
+    }
+    .brand{
+      display:flex; flex-direction:column; gap:4px;
+    }
+    .brand h1{
+      margin:0;
+      font-size:18px;
+      letter-spacing:.3px;
+      font-weight:750;
+    }
+    .brand p{
+      margin:0;
+      color:var(--muted);
+      font-size:12.5px;
+    }
+    .actions{
+      display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+    }
+    .btn{
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(17,26,51,.65);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:999px;
+      cursor:pointer;
+      font-size:13px;
+      transition:.15s ease;
+      box-shadow: 0 6px 18px rgba(0,0,0,.18);
+      user-select:none;
+      display:inline-flex; align-items:center; gap:8px;
+    }
+    .btn:hover{transform: translateY(-1px); border-color: rgba(122,162,255,.45)}
+    .btn:active{transform: translateY(0px)}
+    .btn .dot{
+      width:8px;height:8px;border-radius:99px;
+      background: var(--accent);
+      box-shadow:0 0 0 3px rgba(122,162,255,.18);
+    }
+    .btn.secondary .dot{background: var(--accent2); box-shadow:0 0 0 3px rgba(125,255,207,.16)}
+    .btn.warn .dot{background: var(--warn); box-shadow:0 0 0 3px rgba(255,213,106,.16)}
+    .grid{
+      display:grid;
+      grid-template-columns: 320px 1fr;
+      gap:18px;
+      margin-top:16px;
+    }
+    @media (max-width: 900px){
+      .grid{grid-template-columns:1fr}
+      nav{position:relative !important; top:auto !important}
+    }
+    nav{
+      position:sticky; top:86px;
+      align-self:start;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(17,26,51,.55);
+      border-radius: var(--radius2);
+      box-shadow: var(--shadow);
+      padding:14px;
+      overflow:hidden;
+    }
+    .nav-title{
+      font-weight:750;
+      margin:0 0 10px 0;
+      font-size:14px;
+      letter-spacing:.2px;
+      display:flex; align-items:center; justify-content:space-between;
+      gap:10px;
+    }
+    .search{
+      display:flex; gap:8px; align-items:center;
+      background: rgba(15,23,48,.65);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: 14px;
+      padding:10px 10px;
+      margin:10px 0 12px;
+    }
+    .search input{
+      width:100%;
+      background:transparent;
+      border:0;
+      outline:0;
+      color:var(--text);
+      font-size:13px;
+    }
+    .search kbd{
+      font-family:var(--mono);
+      font-size:11px;
+      color:var(--muted);
+      border:1px solid rgba(255,255,255,.12);
+      padding:2px 6px;
+      border-radius:8px;
+    }
+    .navlist{
+      display:flex; flex-direction:column; gap:6px;
+      margin:0; padding:0; list-style:none;
+      max-height: calc(100vh - 220px);
+      overflow:auto;
+      scrollbar-width: thin;
+    }
+    .navlist a{
+      text-decoration:none;
+      color:var(--muted);
+      display:block;
+      padding:10px 10px;
+      border-radius:12px;
+      border:1px solid transparent;
+      transition:.12s ease;
+      font-size:13px;
+      line-height:1.35;
+    }
+    .navlist a:hover{
+      color:var(--text);
+      background: rgba(15,23,48,.72);
+      border-color: rgba(255,255,255,.08);
+    }
+    .navlist a.active{
+      color:var(--text);
+      background: linear-gradient(135deg, rgba(122,162,255,.22), rgba(125,255,207,.12));
+      border-color: rgba(122,162,255,.35);
+    }
+    main{
+      border-radius: var(--radius2);
+      overflow:hidden;
+    }
+    .hero{
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(17,26,51,.55);
+      border-radius: var(--radius2);
+      box-shadow: var(--shadow);
+      padding:18px 18px 14px;
+    }
+    .chips{
+      display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;
+    }
+    .chip{
+      font-size:12px;
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(15,23,48,.55);
+      color:var(--muted);
+    }
+    .chip b{color:var(--text)}
+    section.card{
+      margin-top:14px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(17,26,51,.55);
+      border-radius: var(--radius2);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .card-head{
+      padding:16px 18px;
+      border-bottom:1px solid rgba(255,255,255,.08);
+      display:flex; align-items:flex-start; justify-content:space-between; gap:12px;
+    }
+    .card-head h2{
+      margin:0;
+      font-size:16px;
+      font-weight:780;
+      letter-spacing:.2px;
+    }
+    .meta{
+      color:var(--muted);
+      font-size:12.5px;
+      margin-top:4px;
+    }
+    .card-body{padding:14px 18px 18px}
+    .callout{
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(15,23,48,.58);
+      border-radius: 16px;
+      padding:12px 12px;
+      margin:10px 0;
+      color:var(--muted);
+    }
+    .callout strong{color:var(--text)}
+    .two{
+      display:grid; grid-template-columns:1fr 1fr; gap:12px;
+    }
+    @media (max-width: 700px){.two{grid-template-columns:1fr}}
+    ul{margin:8px 0 0 18px}
+    li{margin:6px 0}
+    .tag{
+      display:inline-flex; align-items:center; gap:8px;
+      font-size:12px; color:var(--muted);
+      border:1px solid rgba(255,255,255,.12);
+      padding:6px 10px; border-radius:999px;
+      background: rgba(15,23,48,.50);
+    }
+    .tag .mini{
+      width:8px;height:8px;border-radius:99px; background: var(--ok);
+      box-shadow:0 0 0 3px rgba(139,255,154,.14);
+    }
+    details{
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(15,23,48,.52);
+      border-radius: 16px;
+      padding:10px 12px;
+      margin:10px 0;
+    }
+    summary{
+      cursor:pointer;
+      color:var(--text);
+      font-weight:700;
+      list-style:none;
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+    }
+    summary::-webkit-details-marker{display:none}
+    .summary-right{
+      color:var(--muted);
+      font-size:12px;
+      font-family:var(--mono);
+    }
+    .kbd-hint{
+      color:var(--muted);
+      font-size:12px;
+      font-family:var(--mono);
+      margin-left:6px;
+    }
+    .footer{
+      margin-top:18px;
+      color:var(--muted);
+      font-size:12px;
+      text-align:center;
+      opacity:.9;
+    }
+    .toast{
+      position:fixed; left:50%; transform:translateX(-50%);
+      bottom:18px; z-index:99;
+      background: rgba(17,26,51,.92);
+      border:1px solid rgba(255,255,255,.14);
+      box-shadow: var(--shadow);
+      padding:10px 12px;
+      border-radius: 999px;
+      color:var(--text);
+      font-size:13px;
+      display:none;
+      max-width:min(92vw, 560px);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <div class="brand">
+        <h1>广告女生 · AI 学习清单 + 四年规划</h1>
+        <p>目标：广告学本科 + 数智/AI应用能力 + 跨专业硕士（为考研 & 就业服务）</p>
+      </div>
+      <div class="actions">
+        <button class="btn" id="btnPrint" title="打印/导出PDF">
+          <span class="dot"></span> 打印 / PDF
+        </button>
+        <button class="btn secondary" id="btnCollapse" title="折叠/展开所有">
+          <span class="dot"></span> 折叠/展开
+        </button>
+        <button class="btn warn" id="btnTop" title="回到顶部">
+          <span class="dot"></span> 顶部
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="grid">
+      <nav>
+        <div class="nav-title">
+          <span>目录 Index</span>
+          <span class="kbd-hint">⌘/Ctrl + K</span>
+        </div>
+        <div class="search">
+          <input id="search" placeholder="搜索：大一 / 英语 / AI / 项目 / 实习 ..." />
+          <kbd>K</kbd>
+        </div>
+        <ul class="navlist" id="navlist">
+          <li><a href="#goal">最终培养目标</a></li>
+          <li><a href="#map">四年总览地图</a></li>
+          <li><a href="#year1">大一详细规划</a></li>
+          <li><a href="#ai-list">大一AI学习清单</a></li>
+          <li><a href="#projects">大一低门槛项目</a></li>
+          <li><a href="#year2">大二规划</a></li>
+          <li><a href="#year3">大三规划</a></li>
+          <li><a href="#year4">大四规划</a></li>
+          <li><a href="#next3">明天开始的3件事</a></li>
+        </ul>
+      </nav>
+
+      <main>
+        <div class="hero">
+          <div class="tag"><span class="mini"></span> <span>核心原则：<b>不卷算法、不假努力、每一步都为考研 + 就业服务</b></span></div>
+          <div class="chips">
+            <span class="chip"><b>主能力</b>：策划 / 内容</span>
+            <span class="chip"><b>AI</b>：提效创作</span>
+            <span class="chip"><b>数据</b>：基础分析</span>
+            <span class="chip"><b>表达</b>：解释“AI如何帮助广告决策”</span>
+          </div>
+        </div>
+
+        <section class="card" id="goal">
+          <div class="card-head">
+            <div>
+              <h2>一、你的最终培养目标（先定终点）</h2>
+              <div class="meta">广告学本科 + 数智/AI应用能力 + 跨专业硕士背景</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="callout">
+              毕业时你应具备：<br/>
+              <strong>会做广告策划 & 内容</strong>、<strong>会用AI提效创作</strong>、<strong>会做基础数据分析</strong>，并能清楚解释：<strong>“AI如何帮助广告决策”</strong>。
+            </div>
+          </div>
+        </section>
+
+        <section class="card" id="map">
+          <div class="card-head">
+            <div>
+              <h2>二、四年总览（先给你一张地图）</h2>
+              <div class="meta">每年只抓一个主线目标，避免过载。</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="two">
+              <div class="callout">
+                <strong>大一：</strong>打基础 + 不焦虑<br/>
+                关键词：英语 + AI工具 + 专业认知
+              </div>
+              <div class="callout">
+                <strong>大二：</strong>建立优势<br/>
+                关键词：数据思维 + 小项目
+              </div>
+              <div class="callout">
+                <strong>大三：</strong>决定命运<br/>
+                关键词：考研定校 + 项目成型
+              </div>
+              <div class="callout">
+                <strong>大四：</strong>收官<br/>
+                关键词：上岸 / 实习 / 复试
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" id="year1">
+          <div class="card-head">
+            <div>
+              <h2>三、大一详细规划（现在–大二前）</h2>
+              <div class="meta">年度目标：不挂科｜英语稳步｜会用AI，不被AI吓到</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <details open>
+              <summary>1️⃣ 学业（60%精力）<span class="summary-right">GPA优先</span></summary>
+              <ul>
+                <li>广告学、传播学、消费者行为、市场营销：<b>认真听课 + 期末稳住绩点</b></li>
+                <li>原因：保研/考研复试看；跨考更需要“本科表现可信”</li>
+              </ul>
+            </details>
+
+            <details open>
+              <summary>2️⃣ 英语（每天30分钟）<span class="summary-right">四级→六级</span></summary>
+              <ul>
+                <li>目标：大一结束四级一次过，向六级靠近</li>
+                <li>方法：单词（扇贝/墨墨）+ 精读广告类英文（品牌官网、案例）</li>
+                <li>提示：英语是最稳定的长期收益</li>
+              </ul>
+            </details>
+
+            <details open>
+              <summary>3️⃣ AI 入门（重点但别学偏）<span class="summary-right">应用导向</span></summary>
+              <div class="callout">
+                定位：<b>不学算法</b>、<b>不碰深度数学</b>，学“<b>怎么用AI做广告</b>”。
+              </div>
+              <ul>
+                <li>用AI写广告文案、做竞品分析、想创意方向</li>
+                <li>练习：同一文案输出不同人群版本；让AI分析品牌策略并做你自己的判断</li>
+              </ul>
+            </details>
+          </div>
+        </section>
+
+        <section class="card" id="ai-list">
+          <div class="card-head">
+            <div>
+              <h2>四、大一 AI 学习清单（超具体）</h2>
+              <div class="meta">三阶段推进：工具思维 → 数据意识 → 轻Python（选做）</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <details open>
+              <summary>阶段1（0–3个月）：AI工具思维<span class="summary-right">能用会问</span></summary>
+              <ul>
+                <li>目标：用AI写文案 / 做竞品分析 / 产出创意方向</li>
+                <li>练习：同一产品文案做“不同受众版本”；品牌广告策略分析（AI+自己）</li>
+              </ul>
+            </details>
+
+            <details open>
+              <summary>阶段2（3–6个月）：数据意识（不写代码）<span class="summary-right">Excel重点</span></summary>
+              <ul>
+                <li>学会看：CTR（点击率）、CVR（转化率）、用户画像</li>
+                <li>工具：Excel + 简单图表分析</li>
+              </ul>
+            </details>
+
+            <details>
+              <summary>阶段3（6–12个月）：轻Python（选做）<span class="summary-right">能用就行</span></summary>
+              <ul>
+                <li>只学：读Excel、画简单图、看懂数据变化</li>
+                <li>判断标准：能用就行，不会写程序也不慌</li>
+              </ul>
+            </details>
+          </div>
+        </section>
+
+        <section class="card" id="projects">
+          <div class="card-head">
+            <div>
+              <h2>五、大一低门槛项目（选1个就够）</h2>
+              <div class="meta">目的：让你比大多数广告生更“可展示”。</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <details open>
+              <summary>项目A：AI + 文案对比<span class="summary-right">人工 vs AI</span></summary>
+              <ul>
+                <li>同一产品：人工文案 vs AI文案</li>
+                <li>分析：差异、适用场景、目标人群匹配</li>
+              </ul>
+            </details>
+
+            <details open>
+              <summary>项目B：品牌广告拆解<span class="summary-right">定位/受众/媒介</span></summary>
+              <ul>
+                <li>用AI + 自己：拆解品牌定位、受众、媒介选择</li>
+                <li>输出：一页PPT风格总结 + 你自己的观点</li>
+              </ul>
+            </details>
+
+            <div class="callout">
+              <strong>建议存档方式：</strong>每个项目都做一个「作品页」：背景 → 目标 → 方法 → 结果 → 反思（这会在考研复试/实习面试里很好讲）。
+            </div>
+          </div>
+        </section>
+
+        <section class="card" id="year2">
+          <div class="card-head">
+            <div>
+              <h2>六、大二规划（拉开差距的一年）</h2>
+              <div class="meta">目标：六级 + 会数据分析 + 有“广告+AI”作品</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <details open>
+              <summary>1️⃣ 数据分析进阶<span class="summary-right">Excel→pandas</span></summary>
+              <ul>
+                <li>Excel高级（透视表/常用函数/图表）</li>
+                <li>Python：pandas基础、简单可视化</li>
+                <li>用户行为分析：看懂数据背后的“人”</li>
+              </ul>
+            </details>
+
+            <details open>
+              <summary>2️⃣ AI + 广告应用<span class="summary-right">实验/测试</span></summary>
+              <ul>
+                <li>内容生成测试：不同prompt对结果的影响</li>
+                <li>投放模拟分析：假设预算/人群/渠道的推演</li>
+                <li>用户细分：用画像做内容策略</li>
+              </ul>
+            </details>
+
+            <details>
+              <summary>3️⃣ 实习（可选）<span class="summary-right">看内容不看工资</span></summary>
+              <ul>
+                <li>新媒体 / 数字营销助理 / 内容运营</li>
+                <li>优先选择能学到：选题、脚本、数据复盘、投放逻辑</li>
+              </ul>
+            </details>
+          </div>
+        </section>
+
+        <section class="card" id="year3">
+          <div class="card-head">
+            <div>
+              <h2>七、大三规划（关键转折）</h2>
+              <div class="meta">目标：明确考研院校｜专业课启动｜项目成熟</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <ul>
+              <li>完成：定校定专业方向（跨考/数智/传播等）</li>
+              <li>专业课系统复习启动，别拖到下学期</li>
+              <li>项目升级成“可讲故事”的案例：你做了什么、解决了什么问题</li>
+              <li>英语无短板：六级/阅读写作稳定</li>
+            </ul>
+            <div class="callout">
+              你需要能非常清晰地说：<strong>“我为什么从广告出发，选择AI/数智方向？我如何把AI用于广告决策？”</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" id="year4">
+          <div class="card-head">
+            <div>
+              <h2>八、大四规划（结果导向）</h2>
+              <div class="meta">上岸 / 调剂 / 实习 / 复试表达</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <ul>
+              <li>复试重点表达：我是广告生，但我懂AI如何帮助广告决策</li>
+              <li>用项目作品说话：方法论 + 结果 + 反思</li>
+              <li>实习与论文/毕设统筹：别互相拖累</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="card" id="next3">
+          <div class="card-head">
+            <div>
+              <h2>九、从明天开始的3件事</h2>
+              <div class="meta">最小行动闭环：每天都能做到。</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <ol style="margin:8px 0 0 18px">
+              <li><b>稳住GPA</b>（上课/作业/期末节奏）</li>
+              <li><b>每天30分钟英语</b>（单词 + 精读）</li>
+              <li><b>把AI当学习搭子</b>（写文案/拆案例/做复盘）</li>
+            </ol>
+          </div>
+        </section>
+
+        <div class="footer">
+          可持续更新版：你可以把每次实习/项目/获奖，直接加到对应章节下面。<br/>
+          （提示：按 <span style="font-family:var(--mono)">Ctrl/⌘ + K</span> 快速聚焦搜索）
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const $ = (s) => document.querySelector(s);
+    const $$ = (s) => Array.from(document.querySelectorAll(s));
+
+    const navLinks = $$("#navlist a");
+    const sections = navLinks
+      .map(a => document.querySelector(a.getAttribute("href")))
+      .filter(Boolean);
+
+    function toast(msg){
+      const t = $("#toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(window.__t);
+      window.__t = setTimeout(()=> t.style.display="none", 1800);
+    }
+
+    // Smooth scroll + active state
+    navLinks.forEach(a => {
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        const id = a.getAttribute("href");
+        const el = document.querySelector(id);
+        if (!el) return;
+        el.scrollIntoView({behavior:"smooth", block:"start"});
+        history.pushState(null, "", id);
+      });
+    });
+
+    // Scroll spy
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          const id = "#" + entry.target.id;
+          navLinks.forEach(a=>{
+            a.classList.toggle("active", a.getAttribute("href") === id);
+          });
+        }
+      });
+    }, {rootMargin:"-40% 0px -55% 0px", threshold: 0.01});
+
+    sections.forEach(sec => io.observe(sec));
+
+    // Search filter in nav
+    $("#search").addEventListener("input", (e)=>{
+      const q = e.target.value.trim().toLowerCase();
+      navLinks.forEach(a=>{
+        const hit = a.textContent.toLowerCase().includes(q);
+        a.parentElement.style.display = hit ? "" : "none";
+      });
+    });
+
+    // Keyboard: Ctrl/Cmd + K focus search
+    document.addEventListener("keydown", (e)=>{
+      const isK = e.key.toLowerCase() === "k";
+      if ((e.ctrlKey || e.metaKey) && isK){
+        e.preventDefault();
+        $("#search").focus();
+        $("#search").select();
+        toast("已聚焦搜索（输入关键词筛目录）");
+      }
+      if (e.key === "Escape" && document.activeElement === $("#search")){
+        $("#search").blur();
+      }
+    });
+
+    // Print
+    $("#btnPrint").addEventListener("click", ()=>{
+      toast("准备打印 / 导出 PDF…");
+      window.print();
+    });
+
+    // Collapse/expand all details
+    let collapsed = false;
+    $("#btnCollapse").addEventListener("click", ()=>{
+      const ds = $$("details");
+      collapsed = !collapsed;
+      ds.forEach(d => d.open = !collapsed);
+      toast(collapsed ? "已全部折叠" : "已全部展开");
+    });
+
+    // Top
+    $("#btnTop").addEventListener("click", ()=>{
+      window.scrollTo({top:0, behavior:"smooth"});
+    });
+
+    // On load: if hash, scroll
+    window.addEventListener("load", ()=>{
+      const hash = location.hash;
+      if(hash){
+        const el = document.querySelector(hash);
+        if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
+      }
+    });
+  </script>
+</body>
+</html>
